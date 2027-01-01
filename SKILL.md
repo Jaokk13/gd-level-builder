@@ -16,6 +16,7 @@ Skill operacional para construção e decoração de níveis no Geometry Dash 2.
 
 - **Arquitetura Visual, Câmera, Anti-Culling, Camadas e Iluminação:** [visual-architecture.md](./references/visual-architecture.md)
 - **Catálogo Verificado de Object IDs, Tilesets, Props, Glows, Triggers e Raw Keys:** [object-catalog.md](./references/object-catalog.md)
+- **Triggers, Animações, Loops, Parallax e Sync Musical:** [triggers-and-animations.md](./references/triggers-and-animations.md)
 - **Análise Quantitativa de 12 Níveis Mythic / Legendary / Epic (Top IDs por mapa):** [mythic-analysis.md](./references/mythic-analysis.md)
 
 ---
@@ -69,18 +70,25 @@ Nos 12 mapas Mythic/Legendary analisados, `211` é apenas a massa interna (5–1
 - **Contraste Quente vs. Frio (*Astralith*, *And Ever*):** céu/fundo frio (roxo/azul escuro) contrastado com fontes de luz e pontos focais quentes (ouro/âmbar/rosa).
 - **Legibilidade soberana do gameplay:** em escala de cinza, plataformas sólidas, espinhos, pads e orbs ainda precisam saltar imediatamente sobre o fundo. Use silhuetas escuras de foreground (`Z = 7/9`) apenas enquadrando bordas sem obstruir saltos.
 
+### 8. Animação, Triggers e Vida Ambiental
+Consulte [triggers-and-animations.md](./references/triggers-and-animations.md) para as chaves raw e receitas prontas:
+- **Animação nativa orgânica:** em fogos (`920`/`923`/`924`), fumaças (`2041`/`2042`) e brilhos (`1019–1021`), ative **SEMPRE** `106,1` (`Randomize Start`) e varie `107` (`Animation Speed`) entre `0.85–1.25` para evitar aspecto robótico/clonado.
+- **Cenas vivas:** combine **Parallax real** (`901` com `58,1` Lock Player X + `1347` Follow com `72` mods), **Spawn Loops** (`1268` + `62,1,87,1` para cintilação de tochas, bandeiras oscilando e flutuação), **Easing correto (`key 30`)** (`13` SineInOut para movimento orgânico, `12` ExponentialOut para impactos) e **`Toggle (1049)` / `Stop (1616)`** para otimizar salas antigas.
+- **Pivô único (`71`):** qualquer grupo usado como centro em `Rotate (1346)`, `Scale (2067)` ou alvo de `Static Camera (1914)` DEVE ter **exatamente 1 objeto**.
+- **Leitura justa:** blocos móveis de gameplay precisam chegar à posição final **`>= 0.35s`** (~120–200 units) antes da chegada do player e ser revalidados com **`gd_test`**.
+
 ---
 
 ## Workflow Obrigatório de Construção (6 Fases)
 
 1. **Alinhar Câmera & Referência:** Chame `gd_status` e `gd_reference`. Defina o **Camera Plan** (zoom, offset, faixa `Y` visível), paleta de canais de cor (incluindo canais Dark-RGB com Blending) e a lista de **Prefabs modulares**.
 2. **Gameplay Primeiro (Layout First):** Construa 100% do gameplay jogável (blocos, spikes, pads, orbs, portais) e valide com **`gd_test`** até obter `result: "passed"` (100% passável) antes de decorar.
-3. **Configurar Atmosfera & Triggers Base:** Configure `gd_set_level_settings` e posicione os Color Triggers (`899` com `17,1` Dark-RGB) e Camera Triggers (`1913`, `1916`, `1914`) em `x = 0` (escondidos em `y = -60..-180`).
-4. **Decorar em Camadas (Trás → Frente):** Consulte [object-catalog.md](./references/object-catalog.md) e construa por ordem de Z-Layer (`-5` → `-3` → `-1` → `1` → `3` → `5` → `7/9`), sempre usando prefabs consistentes, `64,1,67,1` e módulos com `scale <= 4`.
+3. **Configurar Atmosfera & Triggers Base:** Configure `gd_set_level_settings` e posicione os Color Triggers (`899` com `17,1` Dark-RGB), Camera Triggers (`1913`, `1916`, `1914`) e âncora/Follows de Parallax em `x = 0` (escondidos em `y = -60..-240`).
+4. **Decorar & Animar em Camadas (Trás → Frente):** Consulte [object-catalog.md](./references/object-catalog.md) e [triggers-and-animations.md](./references/triggers-and-animations.md). Construa por ordem de Z-Layer (`-5` → `-3` → `-1` → `1` → `3` → `5` → `7/9`), usando prefabs consistentes, `64,1,67,1`, `scale <= 4`, `106,1` nos objetos animados e Spawn Loops (`1268` + `62,1,87,1`) / Pulsos (`1006`).
 5. **Auditoria Visual no Enquadramento Real + Playtest:**
    - Tire screenshots com `gd_screenshot` (cobrindo a faixa real de gameplay, não só panorâmica).
    - Inspecione visualmente: algum objeto estourou pro branco? Algum fogo/prop sumiu atrás de parede? Há cortes retos em `1011`/`503`? Algum detalhe importante ficou acima de `y = 295` fora da câmera? Há inconsistência entre prefabs repetidos?
-   - Rode **`gd_test`** novamente para garantir que nenhuma decoração quebrou a jogabilidade.
+   - Rode **`gd_test`** novamente para garantir que nenhuma decoração ou plataforma móvel/trigger quebrou a jogabilidade.
 6. **Limpeza & Entrega:** Remova quaisquer objetos temporários/de teste e entregue com resumo claro do que foi construído e verificado.
 
 ## Armadilhas Comuns do MCP `geometry-dash`

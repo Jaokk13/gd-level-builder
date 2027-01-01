@@ -16,6 +16,7 @@ Em vez de deixar a IA improvisar tudo com blocos `211` chapados, perder objetos 
 4. **Catálogo verificado de Object IDs do GD 2.2:** Mapeamento conferido diretamente contra `objects.csv` — Quarter Circles (`1830–1838`), 3D Lines (`507`, `508`, `579`, `514`, `614–622`), Slopes (`693`, `694`), Micro-shapes (`1764–1767`, `916`, `917`), tilesets sem emenda (tijolos, pedras/rochas, madeira, grama, industrial, neon, gradiente), props Pixel Art 2.2, fogo animado, partículas, glows e triggers.
 5. **Continuidade Modular & Ligação de Materiais (Joinery):** Uso obrigatório de *Prefabs canônicos* reutilizados sem drift entre seções (evitando props repetidos inconsistentes) e trims de transição (`1767`, `507`/`579`, `1753`, `1472`) + sombras de contato (`503`/`1011` escuro sem Blending `17,0`) em toda junção entre materiais.
 6. **Iluminação Volumétrica Fílmica (Dark-RGB Additive Blending):** Controle de brilho com valores RGB baixos em canais com `17,1` (`20–45` god rays/névoa, `60–90` janelas/arcos, `70–120` halos quentes) para evitar clipping branco, usando `1888` alongado no ar e reservando `1011`/`503` apenas ancorados rente a bordas sólidas.
+7. **Animação & Triggers 2.2:** Tabela oficial de `EasingType` (`0..18`), chaves raw verificadas (`Move 901`, `Pulse 1006`, `Rotate 1346`, `Scale 2067`, `Follow 1347`, `Spawn 1268`, `Stop 1616`, `Toggle 1049`, `Camera 1913/1914/1916`, `Keyframes 3032/3033`, `Area Triggers 3006–3010`) e receitas prontas de `Randomize Start (106,1)`, Spawn Loops (`62,1,87,1`), Parallax multi-camada e sync musical.
 
 ---
 
@@ -46,6 +47,7 @@ gd-level-builder/
 ├── references/
 │   ├── visual-architecture.md         # Câmera, anti-culling, Z-layers, joinery, prefabs e Blending
 │   ├── object-catalog.md              # Catálogo verificado de IDs do GD 2.2, triggers e raw keys
+│   ├── triggers-and-animations.md     # Triggers 2.2, EasingType, Spawn Loops, Parallax e Keyframes
 │   └── mythic-analysis.md             # Telemetria completa dos 12 níveis (Top 10/mapa + Top 30/20 global)
 ├── README.md
 ├── LICENSE
